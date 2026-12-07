@@ -21,7 +21,7 @@ public class MySimpleCharacterController : MonoBehaviour
     private Vector3 velocity;
     private Transform thisTransform;
     private int jumpCount = 0;
-    private int maxJumps = 2;
+    private int maxJumps = 1;
     //add a roll to the character controller
    
     
