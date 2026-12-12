@@ -17,11 +17,13 @@ public class MySimpleCharacterController : MonoBehaviour
     [Tooltip("The constant downward force applied by gravity.")]
     public float gravity = -9.81f;
 
+
     private CharacterController controller;
     private Vector3 velocity;
     private Transform thisTransform;
     private int jumpCount = 0;
-    private int maxJumps = 1;
+    public int maxJumps = 1;
+    public bool fixGRav = false;
     //add a roll to the character controller
    
     
@@ -67,11 +69,20 @@ public class MySimpleCharacterController : MonoBehaviour
     /// <summary>
     /// Defines the character's behavior under gravity.
     /// </summary>
-    private void ApplyGravity()
+    public void ApplyGravity()
     {
         // Apply gravity when off the ground
-        if (!controller.isGrounded)
+        if (!controller.isGrounded || fixGRav == true)
         {
+            if (fixGRav == true)
+            {
+                velocity.y = -4;
+                if (velocity.y < 0)
+                {
+                    fixGRav = false;
+                }
+                
+            }
             velocity.y += gravity * Time.deltaTime;
         }
         else
@@ -95,4 +106,4 @@ public class MySimpleCharacterController : MonoBehaviour
         currentPosition.z = 0f;
         thisTransform.position = currentPosition;
     }
-}
+} 

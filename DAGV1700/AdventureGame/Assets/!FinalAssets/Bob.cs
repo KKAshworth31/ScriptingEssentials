@@ -8,6 +8,7 @@ public class Bob : MonoBehaviour
 {
     float yVal;
     
+    
     [SerializeField]
     public float bobAmount;
     [SerializeField]
@@ -22,6 +23,6 @@ public class Bob : MonoBehaviour
     {
         
         yVal = Mathf.Sin(Time.time * bobAmount) * height;
-        transform.position = new Vector2(transform.position.x,-3.74f + yVal);
+        transform.position = new Vector2(transform.position.x,2 + yVal);
     }
 }
